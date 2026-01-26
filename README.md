@@ -41,7 +41,7 @@ Behind the scenes you’ll fetch data from [PokeAPI](https://pokeapi.co/) and de
    - All other choices (TypeScript vs. JavaScript, styling tools, testing frameworks, state management etc.) are yours to decide. See the **Bonus Points** section for technologies that will earn extra credit.  
 
 2. **Table View**  
-   - Fetch Pokémon data from PokeAPI and display a paginated list. You should load at least the first 150 Pokémon, but only display 5 - 10 at a time per page or batch.  
+   - Fetch Pokémon data from PokeAPI and display a paginated list. You should only display 5 - 10 pokémons at a time per page.  
    - Columns:  
      - Sprite image  
      - Name + Base XP  
