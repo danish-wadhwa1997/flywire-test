@@ -54,21 +54,13 @@ export function PokemonTable({
                 {renderSortLabel('speed')}
               </button>
             </th>
-            <th className="px-4 py-3 font-semibold">
-              <button
-                type="button"
-                className="flex items-center gap-1"
-                onClick={() => onChangeSort('baseXp')}
-              >
-                {renderSortLabel('baseXp')}
-              </button>
-            </th>
             <th className="px-4 py-3 font-semibold">Primary Ability</th>
           </tr>
         </thead>
         <tbody>
-          {items.map((item) => (
+          {items.map((item: PokemonListItemModel) => (
             <PokemonListItem
+              spriteUrl={item.spriteUrl ?? ''}
               key={item.id}
               name={item.name}
               baseXp={item.baseXp}

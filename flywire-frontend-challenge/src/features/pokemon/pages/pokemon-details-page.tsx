@@ -7,7 +7,7 @@ export function PokemonDetailsPage() {
 
   if (isLoading) {
     return (
-      <div className="mx-auto max-w-5xl px-4 py-8">
+      <div className="mx-auto flex min-h-screen max-w-5xl items-center justify-center px-4 py-8">
         <p className="text-gray-600">Loading Pokémon…</p>
       </div>
     );
@@ -15,11 +15,11 @@ export function PokemonDetailsPage() {
 
   if (error || !pokemon) {
     return (
-      <div className="mx-auto max-w-5xl px-4 py-8">
+      <div className="mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-4 py-8">
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="mb-4 rounded border border-gray-300 px-3 py-1 text-sm"
+          className="mb-4 w-fit rounded border border-gray-300 px-3 py-1 text-sm"
         >
           Back
         </button>
@@ -51,11 +51,11 @@ export function PokemonDetailsPage() {
   }));
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8">
+    <div className="mx-auto min-h-screen max-w-5xl px-4 py-8">
       <button
         type="button"
         onClick={() => navigate(-1)}
-        className="mb-4 rounded border border-gray-300 px-3 py-1 text-sm"
+        className="mb-4 rounded border border-gray-300 px-3 py-1 text-sm bg-white shadow-sm"
       >
         Back
       </button>

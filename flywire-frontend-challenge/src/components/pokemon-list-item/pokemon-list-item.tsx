@@ -3,6 +3,7 @@
 import type React from 'react';
 
 interface PokemonListItemProps {
+  spriteUrl: string;
   name: string;
   baseXp: number;
   types: string[];
@@ -13,6 +14,7 @@ interface PokemonListItemProps {
 }
 
 const PokemonListItem: React.FC<PokemonListItemProps> = ({
+  spriteUrl,
   name,
   baseXp,
   types,
@@ -36,6 +38,7 @@ const PokemonListItem: React.FC<PokemonListItemProps> = ({
     >
       <td className="px-4 py-3">
         <div className="flex flex-col">
+          <img src={spriteUrl} alt={name} className="w-10 h-10" />
           <span className="font-medium capitalize">{name}</span>
           <span className="text-xs text-gray-500">Base XP: {baseXp}</span>
         </div>
@@ -45,7 +48,7 @@ const PokemonListItem: React.FC<PokemonListItemProps> = ({
           {types.map((type) => (
             <span
               key={type}
-              className="rounded-full bg-gray-100 px-2 py-0.5 text-xs capitalize text-gray-800"
+              className={`rounded-full flex items-center gap-1 px-2 py-0.5 text-xs capitalize text-gray-800 ${type.toLowerCase() === 'poison' ? 'bg-purple-100' : type.toLowerCase() === 'grass' ? 'bg-green-100' : 'bg-orange-200'}`}
             >
               {type}
             </span>

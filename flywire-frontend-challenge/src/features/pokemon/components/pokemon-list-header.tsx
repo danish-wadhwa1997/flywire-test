@@ -7,7 +7,7 @@ interface PokemonListHeaderProps {
 
 export function PokemonListHeader({ stats }: PokemonListHeaderProps) {
   return (
-    <section className="mb-6 flex flex-wrap gap-4">
+    <section className="mb-6 flex flex-wrap justify-between gap-4">
       <DetailCard
         title="Total Pokémon"
         body={stats ? String(stats.totalCount) : '—'}
