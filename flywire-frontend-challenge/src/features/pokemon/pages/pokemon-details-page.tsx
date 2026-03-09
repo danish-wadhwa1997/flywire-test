@@ -86,7 +86,7 @@ export function PokemonDetailsPage() {
                   {pokemon.types.map((type) => (
                     <span
                       key={type.type.name}
-                      className="rounded-full bg-white/20 px-3 py-1 text-xs capitalize"
+                      className="rounded-lg px-3 py-1 text-xs capitalize border"
                     >
                       {type.type.name}
                     </span>
@@ -100,7 +100,7 @@ export function PokemonDetailsPage() {
                   {pokemon.abilities.map((ability) => (
                     <span
                       key={ability.ability.name}
-                      className="rounded-full bg-white/10 px-3 py-1 text-xs capitalize"
+                      className="rounded-full bg-gray-100 px-3 py-1 text-xs capitalize"
                     >
                       {ability.ability.name}
                     </span>
