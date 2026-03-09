@@ -55,6 +55,14 @@ export function PokemonDetailsPage() {
 
   return (
     <div className="mx-auto min-h-screen max-w-5xl px-4 py-8">
+       <button
+          type="button"
+          onClick={() => navigate(-1)}
+          className="mb-4 w-fit rounded border border-gray-300 px-3 py-1 text-sm"
+        >
+          Back
+        </button>
+       
       <div className="space-y-6 rounded-xl bg-white">
         <div className="overflow-hidden rounded-xl bg-gradient-to-r from-orange-400 to-purple-500 p-6 text-white">
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
