@@ -60,3 +60,58 @@ export interface PokeApiPokemon {
   }>;
 }
 
+
+export interface EvolutionDetail {
+  base_form_id: number | null;
+  gender: string | null;
+  held_item: string | null;
+  item: string | null;
+  known_move: string | null;
+  known_move_type: string | null;
+  location: string | null;
+  min_affection: number | null;
+  min_beauty: number | null;
+  min_damage_taken: number | null;
+  min_happiness: number | null;
+  min_level: number | null;
+  min_move_count: number | null;
+  min_steps: number | null;
+  needs_multiplayer: boolean;
+  needs_overworld_rain: boolean;
+  party_species: string | null;
+  party_type: string | null;
+  region_id: number | null;
+  relative_physical_stats: number | null;
+  time_of_day: string;
+  trade_species: string | null;
+  trigger: {
+    name: string;
+    url: string;
+  };
+  turn_upside_down: boolean;
+  used_move: string | null;
+}
+
+export interface Evolution {
+  evolution_details: EvolutionDetail[];
+  evolves_to: Evolution[];
+  is_baby: boolean;
+  species: {
+    name: string;
+    url: string;
+  };
+}
+
+export interface EvolutionChain {
+  baby_trigger_item: string | null;
+  chain: {
+    evolution_details: EvolutionDetail[];
+    evolves_to: Evolution[];
+    is_baby: boolean;
+    species: {
+      name: string;
+      url: string;
+    };
+  };
+  id: number;
+}

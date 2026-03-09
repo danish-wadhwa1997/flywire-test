@@ -1,9 +1,12 @@
 import { useNavigate } from "react-router-dom";
 import { usePokemonDetails } from "../hooks/use-pokemon-details";
+import { usePokemonEvolution } from "../hooks/use-pokemon-evolution";
+import EvolutionChainComponent from "../../../components/evolution-chain/evolution-chain";
 
 export function PokemonDetailsPage() {
   const navigate = useNavigate();
   const { pokemon, isLoading, error } = usePokemonDetails();
+  const { evolution } = usePokemonEvolution(pokemon?.id);
 
   if (isLoading) {
     return (
@@ -35,7 +38,7 @@ export function PokemonDetailsPage() {
     pokemon.sprites.front_default;
 
   const statsByName = new Map(
-    pokemon.stats.map((stat) => [stat.stat.name, stat.base_stat]),
+    pokemon.stats.map((stat) => [stat.stat.name, stat.base_stat])
   );
 
   const baseStats = [
@@ -124,7 +127,9 @@ export function PokemonDetailsPage() {
                     <p className="text-xs capitalize font-thin">Weight</p>
                   </div>
                   <div className="flex flex-col items-center">
-                    <p className="font-semibold text-lg">{pokemon.base_experience}</p>
+                    <p className="font-semibold text-lg">
+                      {pokemon.base_experience}
+                    </p>
                     <p className="text-xs capitalize font-thin">Base Exp</p>
                   </div>
                 </div>
@@ -157,13 +162,15 @@ export function PokemonDetailsPage() {
               </div>
             </section>
           </div>
-          <section className="mt-6">
-            <h2 className="text-sm font-semibold uppercase text-gray-500">
-              Evolution Chain
-            </h2>
-            <hr className="mt-1 mb-4" />
-            <p>Evolution Chain</p>
-          </section>
+          {evolution && (
+            <section className="mt-6">
+              <h2 className="text-sm font-semibold uppercase text-gray-500">
+                Evolution Chain
+              </h2>
+              <hr className="mt-1 mb-4" />
+              <EvolutionChainComponent evolution={evolution} />
+            </section>
+          )}
 
           <section className="mt-6">
             <h2 className="text-sm font-semibold uppercase text-gray-500">
