@@ -1,0 +1,177 @@
+import { useNavigate } from 'react-router-dom';
+import { usePokemonDetails } from '../hooks/use-pokemon-details';
+
+export function PokemonDetailsPage() {
+  const navigate = useNavigate();
+  const { pokemon, isLoading, error } = usePokemonDetails();
+
+  if (isLoading) {
+    return (
+      <div className="mx-auto max-w-5xl px-4 py-8">
+        <p className="text-gray-600">Loading Pokémon…</p>
+      </div>
+    );
+  }
+
+  if (error || !pokemon) {
+    return (
+      <div className="mx-auto max-w-5xl px-4 py-8">
+        <button
+          type="button"
+          onClick={() => navigate(-1)}
+          className="mb-4 rounded border border-gray-300 px-3 py-1 text-sm"
+        >
+          Back
+        </button>
+        <p className="text-sm text-red-600">
+          Could not load this Pokémon. Please try again.
+        </p>
+      </div>
+    );
+  }
+
+  const spriteUrl =
+    pokemon.sprites.other?.['official-artwork']?.front_default ??
+    pokemon.sprites.front_default;
+
+  const statsByName = new Map(
+    pokemon.stats.map((stat) => [stat.stat.name, stat.base_stat]),
+  );
+
+  const baseStats = [
+    'hp',
+    'attack',
+    'defense',
+    'special-attack',
+    'special-defense',
+    'speed',
+  ].map((name) => ({
+    name,
+    value: statsByName.get(name) ?? 0,
+  }));
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-8">
+      <button
+        type="button"
+        onClick={() => navigate(-1)}
+        className="mb-4 rounded border border-gray-300 px-3 py-1 text-sm"
+      >
+        Back
+      </button>
+
+      <div className="overflow-hidden rounded-3xl bg-gradient-to-r from-orange-400 to-purple-500 p-6 text-white">
+        <div className="flex flex-col items-start justify-between gap-6 md:flex-row">
+          <div className="space-y-4">
+            <div>
+              <h1 className="text-3xl font-semibold capitalize">
+                {pokemon.name}
+              </h1>
+              <p className="text-sm opacity-80">#{pokemon.id.toString().padStart(3, '0')}</p>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {pokemon.types.map((type) => (
+                <span
+                  key={type.type.name}
+                  className="rounded-full bg-white/20 px-3 py-1 text-xs capitalize"
+                >
+                  {type.type.name}
+                </span>
+              ))}
+            </div>
+
+            <div className="space-y-2 text-sm">
+              <div>
+                <p className="font-semibold">Abilities</p>
+                <div className="mt-1 flex flex-wrap gap-2">
+                  {pokemon.abilities.map((ability) => (
+                    <span
+                      key={ability.ability.name}
+                      className="rounded-full bg-white/10 px-3 py-1 text-xs capitalize"
+                    >
+                      {ability.ability.name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-6 text-sm">
+                <div>
+                  <p className="text-xs uppercase opacity-80">Height</p>
+                  <p className="font-semibold">
+                    {(pokemon.height / 10).toFixed(1)}m
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs uppercase opacity-80">Weight</p>
+                  <p className="font-semibold">
+                    {(pokemon.weight / 10).toFixed(1)}kg
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs uppercase opacity-80">Base Exp</p>
+                  <p className="font-semibold">{pokemon.base_experience}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {spriteUrl && (
+            <div className="shrink-0 self-center rounded-full bg-white/10 p-4">
+              <img
+                src={spriteUrl}
+                alt={pokemon.name}
+                className="h-32 w-32 object-contain drop-shadow-lg"
+              />
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        <section className="rounded-2xl bg-white p-4 shadow-sm">
+          <h2 className="mb-4 text-sm font-semibold uppercase text-gray-500">
+            Base Stats
+          </h2>
+          <div className="space-y-2">
+            {baseStats.map((stat) => (
+              <div key={stat.name} className="flex items-center gap-3">
+                <span className="w-28 text-xs font-medium uppercase text-gray-600">
+                  {stat.name.replace('special-', 'Sp. ')}
+                </span>
+                <div className="flex-1 rounded-full bg-gray-100">
+                  <div
+                    className="h-2 rounded-full bg-orange-400"
+                    style={{ width: `${Math.min(100, (stat.value / 150) * 100)}%` }}
+                  />
+                </div>
+                <span className="w-10 text-right text-xs text-gray-600">
+                  {stat.value}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="rounded-2xl bg-white p-4 shadow-sm">
+          <h2 className="mb-4 text-sm font-semibold uppercase text-gray-500">
+            Moves
+          </h2>
+          <div className="max-h-64 space-y-2 overflow-y-auto pr-2 text-sm">
+            {pokemon.moves.map((move) => (
+              <div
+                key={move.move.name}
+                className="flex items-center justify-between rounded-lg bg-gray-50 px-3 py-2"
+              >
+                <span className="capitalize">{move.move.name}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+
